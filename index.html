@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>オセロ（リバーシ）</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <header class="header">
+        <h1>オセロ</h1>
+        <p>黒が先手です。角を制して優勢をつかみましょう！</p>
+      </header>
+
+      <section class="scoreboard" aria-label="スコア表示">
+        <div class="score">
+          <span class="label">手番</span>
+          <span id="playerTurn" class="value">-</span>
+        </div>
+        <div class="score tooltip" aria-live="off">
+          <span class="label">黒</span>
+          <span id="blackScore" class="value">2</span>
+        </div>
+        <div class="score tooltip" aria-live="off">
+          <span class="label">白</span>
+          <span id="whiteScore" class="value">2</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="ゲーム設定">
+        <label class="control">
+          <span class="label">盤面サイズ</span>
+          <select id="boardSize" class="select">
+            <option value="4">4×4</option>
+            <option value="6">6×6</option>
+            <option value="8" selected>8×8</option>
+            <option value="10">10×10</option>
+          </select>
+        </label>
+        <label class="control switch">
+          <input id="cpuToggle" type="checkbox" />
+          <span>白をCPUにする</span>
+        </label>
+      </section>
+
+      <div id="board" class="board" role="grid" aria-label="8x8のオセロ盤"></div>
+
+      <section class="panel">
+        <p id="message" class="message" role="status">
+          読み込み中...
+        </p>
+        <div class="actions">
+          <button id="resetBtn" type="button" class="btn">リセット</button>
+        </div>
+      </section>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>
